@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choose cloud — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/home.html">Keep<span>clip</span></a>
+      <nav class="nav">
+        <a href="/settings.html">Settings</a>
+        <button type="button" id="logout">Log out</button>
+      </nav>
+    </header>
+    <h1>Choose a cloud</h1>
+    <p id="who" class="lead"></p>
+    <div class="stack">
+      <a class="card" href="/dashboard.html" style="display:block; color:inherit; text-decoration:none;">
+        <p style="margin:0 0 0.4rem;"><span class="badge cloud1">Cloud 1 · A1.0.0</span></p>
+        <h2 style="margin:0 0 0.35rem;">TikTok · Instagram · Threads</h2>
+        <p style="margin:0; color:var(--muted);">Saved items get a YourCode share link.</p>
+      </a>
+      <a class="card" href="/yt-dashboard.html" style="display:block; color:inherit; text-decoration:none;">
+        <p style="margin:0 0 0.4rem;"><span class="badge cloud2">Cloud 2 · B1.0.0</span></p>
+        <h2 style="margin:0 0 0.35rem;">YouTube</h2>
+        <p style="margin:0; color:var(--muted);">Saved items get a YourYTCode share link.</p>
+      </a>
+    </div>
+    <footer>
+      <a href="/discord.html">Discord bots</a> · <a href="/docs.html">Docs</a>
+    </footer>
+  </div>
+  <script src="/js/vault.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    const s = KC.requireSession();
+    if (s) {
+      KC.$('#who').textContent = 'Signed in as ' + s.username;
+      KC.$('#logout').addEventListener('click', () => KC.logout());
+    }
+  </script>
+</body>
+</html>

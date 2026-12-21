@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/">Keep<span>clip</span></a>
+      <nav class="nav"><a href="/docs.html">Docs</a></nav>
+    </header>
+    <h1>Sign in</h1>
+    <p>Create or restore your account. One session unlocks both clouds.</p>
+    <div id="msg" class="msg" hidden></div>
+    <div class="card">
+      <form id="form" class="stack">
+        <div>
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required minlength="2" maxlength="32" placeholder="yourname" />
+        </div>
+        <div>
+          <label for="passphrase">Passphrase</label>
+          <input id="passphrase" name="passphrase" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn block" id="submit">Continue</button>
+      </form>
+    </div>
+    <p style="font-size:0.85rem;">Existing accounts are restored by username + passphrase. New ones are created automatically.</p>
+    <footer><a href="/">← Home</a></footer>
+  </div>
+  <script src="/js/vault.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    (function () {
+      if (KeepclipVault.getSession()) { location.replace('/home.html'); return; }
+      const form = KC.$('#form');
+      const msg = KC.$('#msg');
+      const btn = KC.$('#submit');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        KC.hideMsg(msg);
+        btn.disabled = true;
+        const username = KC.$('#username').value.trim();
+        const passphrase = KC.$('#passphrase').value;
+        try {
+          const data = await KC.api('/api/cloud', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'ensure', username, passphrase }),
+          });
+          KeepclipVault.setSession({
+            accountId: data.accountId,
+            username: data.username,
+            createdAt: data.createdAt || Date.now(),
+          });
+          location.href = '/home.html';
+        } catch (err) {
+          KC.showMsg(msg, err.message || 'Could not sign in', 'err');
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
