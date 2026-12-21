@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud 2 — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/home.html">Keep<span>clip</span></a>
+      <nav class="nav">
+        <a href="/home.html">Clouds</a>
+        <a href="/settings.html">Settings</a>
+        <button type="button" id="logout">Log out</button>
+      </nav>
+    </header>
+    <p><span class="badge cloud2">Cloud 2 · B1.0.0</span></p>
+    <h1 id="page-title">Cloud 2</h1>
+    <div class="tabs">
+      <a href="#link">Add link</a>
+      <a href="#view">Preview</a>
+      <a href="#saved">Saved</a>
+    </div>
+    <div id="link-msg" class="msg" hidden></div>
+    <section data-view="link">
+      <div class="card stack">
+        <div>
+          <label for="url-input">Public YouTube link</label>
+          <input id="url-input" type="url" placeholder="https://youtube.com/..." inputmode="url" />
+        </div>
+        <button type="button" class="btn" id="fetch-btn">Fetch</button>
+      </div>
+    </section>
+    <section data-view="view" hidden>
+      <div class="card" id="view-box"></div>
+    </section>
+    <section data-view="saved" hidden>
+      <div class="card" id="saved-list"></div>
+    </section>
+    <section data-view="saved_view" hidden>
+      <div class="card" id="saved-view-box"></div>
+    </section>
+    <footer>
+      <a href="/dashboard.html">Switch to Cloud 1</a>
+    </footer>
+  </div>
+  <script src="/js/vault.js"></script>
+  <script src="/js/common.js"></script>
+  <script>window.KC_CLOUD = 2;</script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

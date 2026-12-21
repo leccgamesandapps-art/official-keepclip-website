@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docs — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/">Keep<span>clip</span></a>
+      <nav class="nav">
+        <a href="/discord.html">Discord</a>
+        <a href="/start.html">Sign in</a>
+      </nav>
+    </header>
+    <h1>Docs</h1>
+    <div class="card">
+      <h2 style="margin-top:0;">Product</h2>
+      <p>Keepclip is a dual-cloud public clip archive.</p>
+      <ul style="margin-left:1.2rem;color:var(--muted);">
+        <li><strong style="color:var(--ink);">Cloud 1 (A1.0.0)</strong> — TikTok, Instagram, Threads → YourCode</li>
+        <li><strong style="color:var(--ink);">Cloud 2 (B1.0.0)</strong> — YouTube → YourYTCode</li>
+        <li>One account / session unlocks both clouds</li>
+        <li>Logout clears the session for both</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Share links</h2>
+      <p>Share URLs work on whatever host serves the app:</p>
+      <p style="font-family:ui-monospace,monospace;font-size:0.85rem;">
+        /share/{code}<br />
+        https://official-keepclip-website.vercel.app/share/{code}<br />
+        https://keepclip.duckdns.org/share/{code}
+      </p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Session</h2>
+      <p>Register or sign in on the start page. Session is stored in localStorage under <code>keepclip.v1</code> (with migration from older keys).</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Stack</h2>
+      <p>Static HTML + CSS + vanilla JS. Vercel serverless routes. Dependencies: <code>@vercel/blob</code>, <code>tweetnacl</code>.</p>
+    </div>
+    <footer><a href="/">← Home</a></footer>
+  </div>
+</body>
+</html>

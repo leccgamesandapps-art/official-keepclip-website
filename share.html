@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shared clip — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/">Keep<span>clip</span></a>
+      <nav class="nav"><a href="/start.html">Sign in</a></nav>
+    </header>
+    <div id="msg" class="msg" hidden></div>
+    <div class="share-preview card" id="preview">
+      <div class="empty">Loading…</div>
+    </div>
+    <footer>Shared via Keepclip</footer>
+  </div>
+  <script src="/js/common.js"></script>
+  <script>
+    (function () {
+      function codeFromLocation() {
+        const q = new URLSearchParams(location.search).get('code');
+        if (q) return q;
+        const m = location.pathname.match(/\/share\/([^/?#]+)/);
+        return m ? decodeURIComponent(m[1]) : null;
+      }
+      async function load() {
+        const code = codeFromLocation();
+        const msg = KC.$('#msg');
+        const box = KC.$('#preview');
+        if (!code) {
+          box.innerHTML = '<div class="empty">No share code.</div>';
+          return;
+        }
+        try {
+          const data = await KC.api('/api/share?code=' + encodeURIComponent(code));
+          const it = data.item || data;
+          document.title = (it.title || 'Shared clip') + ' — Keepclip';
+          box.innerHTML = `
+            ${it.thumbnail ? `<img src="${esc(it.thumbnail)}" alt="" />` : ''}
+            <div class="title">${esc(it.title || 'Untitled')}</div>
+            <div class="author">${esc(it.author || '')} · ${esc(it.platform || '')}</div>
+            <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">Open original</a>
+            <p style="margin-top:1rem;font-size:0.8rem;color:var(--muted);">Code: ${esc(code)}</p>`;
+        } catch (err) {
+          KC.showMsg(msg, err.message || 'Share not found', 'err');
+          box.innerHTML = '<div class="empty">This share link is invalid or expired.</div>';
+        }
+      }
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+      load();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discord — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/">Keep<span>clip</span></a>
+      <nav class="nav">
+        <a href="/docs.html">Docs</a>
+        <a href="/start.html">Sign in</a>
+      </nav>
+    </header>
+    <h1>Discord bots</h1>
+    <p>Connect Keepclip bots to your server. Commands register via the API.</p>
+    <div class="card">
+      <h2 style="margin-top:0;">Bot 1 — Keepclip</h2>
+      <p>Commands: <code>/keepclip connect</code> · <code>verify</code> · <code>disconnect</code> · <code>share</code> · <code>yt_share</code> · <code>help</code></p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Bot 2 — Keepclip Stacker</h2>
+      <p>Commands: <code>/fanselect xscc</code> · <code>help</code></p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Register commands</h2>
+      <p>POST <code>/api/discord?action=register&amp;bot=both</code> with the bot API secret.</p>
+      <p>Interaction endpoint:</p>
+      <p style="font-family:ui-monospace,monospace;font-size:0.85rem;word-break:break-all;">
+        https://official-keepclip-website.vercel.app/api/interactions
+      </p>
+      <p style="font-size:0.85rem;color:var(--muted);">Also works on keepclip.duckdns.org when pointed at this deployment.</p>
+    </div>
+    <footer><a href="/">← Home</a></footer>
+  </div>
+</body>
+</html>
