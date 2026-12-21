@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keepclip — Dual-cloud clip archive</title>
+  <meta name="description" content="Save TikTok, Instagram, Threads and YouTube clips. One account, two clouds, public share links." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/">Keep<span>clip</span></a>
+      <nav class="nav">
+        <a href="/docs.html">Docs</a>
+        <a href="/discord.html">Discord</a>
+        <a href="/start.html">Sign in</a>
+      </nav>
+    </header>
+
+    <h1>Save clips.<br />Share anywhere.</h1>
+    <p class="lead">Dual-cloud public archive. Cloud 1 for TikTok, Instagram & Threads. Cloud 2 for YouTube. One account unlocks both.</p>
+
+    <div class="row" style="margin: 1.5rem 0 2rem;">
+      <a class="btn" href="/start.html">Get started</a>
+      <a class="btn secondary" href="/docs.html">How it works</a>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Two clouds, one session</h2>
+      <p style="margin-bottom:0.75rem;"><span class="badge cloud1">Cloud 1 · A1.0.0</span> TikTok · Instagram · Threads → YourCode</p>
+      <p style="margin-bottom:0;"><span class="badge cloud2">Cloud 2 · B1.0.0</span> YouTube → YourYTCode</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Share links that work</h2>
+      <p>Public share URLs work on the production host and your custom domain:</p>
+      <p style="font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--ink);">
+        /share/{code}<br />
+        official-keepclip-website.vercel.app<br />
+        keepclip.duckdns.org
+      </p>
+    </div>
+
+    <footer>
+      Keepclip · dual-cloud clip archive · official
+    </footer>
+  </div>
+  <script src="/js/vault.js"></script>
+  <script>
+    if (KeepclipVault.getSession()) location.replace('/home.html');
+  </script>
+</body>
+</html>
