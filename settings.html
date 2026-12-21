@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings — Keepclip</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app">
+      <a class="logo" href="/home.html">Keep<span>clip</span></a>
+      <nav class="nav">
+        <a href="/home.html">Clouds</a>
+        <button type="button" id="logout">Log out</button>
+      </nav>
+    </header>
+    <h1>Settings</h1>
+    <div class="card stack">
+      <div>
+        <label>Username</label>
+        <p id="username" style="color:var(--ink); margin:0;"></p>
+      </div>
+      <div>
+        <label>Account ID</label>
+        <p id="accountId" style="font-family:ui-monospace,monospace; font-size:0.85rem; color:var(--muted); margin:0; word-break:break-all;"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Switch clouds</h2>
+      <div class="row">
+        <a class="btn secondary" href="/dashboard.html">Cloud 1</a>
+        <a class="btn secondary" href="/yt-dashboard.html">Cloud 2</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Session</h2>
+      <p>Logging out clears the session for both clouds on this device.</p>
+      <button type="button" class="btn secondary" id="logout2">Log out</button>
+    </div>
+    <footer>
+      <a href="/docs.html">Docs</a> · <a href="/discord.html">Discord</a>
+    </footer>
+  </div>
+  <script src="/js/vault.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    const s = KC.requireSession();
+    if (s) {
+      KC.$('#username').textContent = s.username;
+      KC.$('#accountId').textContent = s.accountId;
+      const out = () => KC.logout();
+      KC.$('#logout').addEventListener('click', out);
+      KC.$('#logout2').addEventListener('click', out);
+    }
+  </script>
+</body>
+</html>
