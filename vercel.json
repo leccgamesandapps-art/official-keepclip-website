@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/share/:code", "destination": "/share.html?code=:code" },
+    { "source": "/api/bot1", "destination": "/api/interactions" },
+    { "source": "/api/bot2", "destination": "/api/interactions" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
